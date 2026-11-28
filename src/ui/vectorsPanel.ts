@@ -98,7 +98,7 @@ export function renderVectorsPanel(root: HTMLElement): void {
   root.append(
     panelIntro(
       'Checked against the specification’s own bytes',
-      'An implementation that agrees with itself proves nothing. These are the official BIP-327 test vectors, taken verbatim from the Bitcoin BIPs repository, run against this page’s code every time you load it.',
+      'An implementation that agrees with itself proves nothing. These are the official BIP-327 test vectors, copied byte for byte from bitcoin/bips revision 9f3d3bc6a60d. This panel runs 70 official cases and one additional lab check.',
       'They cover the accepting cases and — more usefully — every malformed-input case the spec enumerates: keys that are not curve points, keys whose x exceeds the field size, nonces with a bad prefix byte, partial signatures larger than the group order, out-of-range tweaks, and a signer trying to sign for a key list it is not in. Each of those must be REJECTED, and rejected for the right reason.',
     ),
     output,
