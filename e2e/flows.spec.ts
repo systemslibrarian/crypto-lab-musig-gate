@@ -1011,6 +1011,29 @@ test.describe('chrome and navigation', () => {
     await expect(page.getByText(line, { exact: true })).toHaveCount(1);
   });
 
+  test('further reading is visible under every exhibit, with a DOI link per paper', async ({ page }) => {
+    await page.goto('./#nonce');
+    const section = page.getByRole('region', { name: 'Further reading' });
+    await expect(section).toBeVisible();
+    await expect(section.getByRole('heading', { name: 'Further reading', exact: true })).toBeVisible();
+    await expect(section.locator('.reading-list > li')).toHaveCount(5);
+    for (const href of await section.getByRole('link').evaluateAll((els) => els.map((a) => a.getAttribute('href')))) {
+      expect(href).toMatch(/^https:\/\/doi\.org\/10\./);
+    }
+    // It sits outside the tab panels, so switching exhibits never hides it.
+    await page.locator('#tab-vectors').click();
+    await expect(section).toBeVisible();
+  });
+
+  test('further reading needs no JavaScript', async ({ browser }) => {
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const page = await context.newPage();
+    await page.goto('.');
+    await expect(page.locator('#further-reading .reading-list > li')).toHaveCount(5);
+    await expect(page.locator('#further-reading')).toContainText('On the (in)Security of ROS');
+    await context.close();
+  });
+
   test('nothing overflows horizontally on a narrow viewport', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 800 });
     await page.goto('.');

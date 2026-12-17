@@ -930,6 +930,19 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.
 .msg-list { margin: 0; padding-left: 1.2rem; font-size: 0.88rem; display: grid; gap: 0.2rem; }
 .msg-forged { color: var(--bad-text); font-weight: 700; }
 
+/* ---------- further reading (same structure as Hidden Bit's shared list) ---------- */
+.further-reading {
+  margin-top: 2.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--border);
+}
+.further-reading h2 { font-size: 1.2rem; margin: 0 0 0.4rem; }
+.further-reading > p { margin: 0 0 0.8rem; color: var(--text-dim); font-size: 0.92rem; max-width: 70ch; }
+.reading-list { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.9rem; font-size: 0.92rem; line-height: 1.5; }
+.reading-list a { overflow-wrap: anywhere; }
+.reading-refs { font-weight: 700; color: var(--accent-text); }
+.reading-why { margin: 0.3rem 0 0; color: var(--text-dim); max-width: 75ch; }
+
 /* ---------- footer ---------- */
 .scripture-footer {
   margin-top: 2.5rem;
