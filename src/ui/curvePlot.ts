@@ -21,7 +21,21 @@ import {
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const SIZE = 460; // plot area, px
-const PAD = 26; // room for the axis ticks
+const PAD = 40; // room for the axis ticks, at their largest (see fitLabels)
+const VIEW = SIZE + PAD * 2;
+
+/**
+ * Label sizes, in px as they should READ on screen. The plot is one fixed-size
+ * picture scaled to fit its column, so on a phone everything inside it shrinks —
+ * at 330px wide a 10-unit label drew at about 6px. fitLabels() scales these (and
+ * the markers that hold them) up by exactly as much as the picture was scaled
+ * down, so the text stays this size whatever the width. It never shrinks them.
+ */
+const TICK_FS = 12.5;
+const NUM_FS = 12;
+const NUM_R = 9.5;
+const AGG_FS = 13;
+const AGG_R = 11.5;
 
 function svgEl<K extends keyof SVGElementTagNameMap>(
   tag: K,
@@ -52,7 +66,7 @@ export interface CurvePlotOptions {
  */
 export function curvePlot(agg: ToyAggregation, opts: CurvePlotOptions): HTMLElement {
   const svg = svgEl('svg', {
-    viewBox: `0 0 ${SIZE + PAD * 2} ${SIZE + PAD * 2}`,
+    viewBox: `0 0 ${VIEW} ${VIEW}`,
     class: 'curve-plot',
     role: 'img',
     'aria-label': describe(agg, opts),
@@ -106,11 +120,18 @@ export function curvePlot(agg: ToyAggregation, opts: CurvePlotOptions): HTMLElem
   // --- the input keys, numbered -------------------------------------------------
   const keys = svgEl('g', { class: 'cp-keys' });
   agg.rows.forEach((row) => {
-    keys.append(svgEl('circle', { cx: px(row.point.x), cy: py(row.point.y), r: 8 }));
+    keys.append(svgEl('circle', { cx: px(row.point.x), cy: py(row.point.y), r: NUM_R, 'data-r': NUM_R }));
     keys.append(
       svgEl(
         'text',
-        { x: px(row.point.x), y: py(row.point.y) + 3.5, 'text-anchor': 'middle', class: 'cp-num' },
+        {
+          x: px(row.point.x),
+          y: py(row.point.y),
+          'text-anchor': 'middle',
+          'dominant-baseline': 'central',
+          class: 'cp-num',
+          'data-fs': NUM_FS,
+        },
         String(row.index + 1),
       ),
     );
@@ -143,20 +164,35 @@ export function curvePlot(agg: ToyAggregation, opts: CurvePlotOptions): HTMLElem
       svgEl('circle', {
         cx: px(agg.aggregate.x),
         cy: py(agg.aggregate.y),
-        r: 10,
+        r: AGG_R,
+        'data-r': AGG_R,
         class: 'cp-agg',
       }),
       svgEl(
         'text',
         {
           x: px(agg.aggregate.x),
-          y: py(agg.aggregate.y) + 4,
+          y: py(agg.aggregate.y),
           'text-anchor': 'middle',
+          'dominant-baseline': 'central',
           class: 'cp-agg-label',
+          'data-fs': AGG_FS,
         },
         'Q',
       ),
     );
+  }
+
+  fitLabels(svg);
+  if (typeof ResizeObserver !== 'undefined') {
+    const observer = new ResizeObserver(() => {
+      if (!svg.isConnected) {
+        observer.disconnect(); // the plot was redrawn; this copy is gone
+        return;
+      }
+      fitLabels(svg);
+    });
+    observer.observe(svg);
   }
 
   return h(
@@ -188,6 +224,26 @@ export function curvePlot(agg: ToyAggregation, opts: CurvePlotOptions): HTMLElem
   );
 }
 
+/**
+ * Keep the plot's text a readable size on screen. The viewBox maps VIEW units onto
+ * however wide the column is; when that is narrower than VIEW px, each unit draws
+ * smaller than a pixel, so labels and the markers they sit in are enlarged by the
+ * inverse factor. Markers grow with their labels so each digit stays inside its
+ * circle. Exported for the unit test.
+ */
+export function fitLabels(svg: SVGSVGElement): number {
+  const width = svg.getBoundingClientRect().width;
+  if (!width) return 1; // not laid out yet (a hidden tab); the observer calls again
+  const k = Math.max(1, VIEW / width);
+  for (const el of svg.querySelectorAll<SVGElement>('[data-fs]')) {
+    el.style.fontSize = `${Number(el.getAttribute('data-fs')) * k}px`;
+  }
+  for (const el of svg.querySelectorAll<SVGElement>('[data-r]')) {
+    el.setAttribute('r', String(Number(el.getAttribute('data-r')) * k));
+  }
+  return k;
+}
+
 function legendSwatch(cls: string): HTMLElement {
   return h('span', { class: `cp-swatch ${cls}`, 'aria-hidden': 'true' });
 }
@@ -202,12 +258,26 @@ function axes(): SVGGElement {
     g.append(
       svgEl(
         'text',
-        { x: px(tick), y: PAD + SIZE + 16, 'text-anchor': 'middle', class: 'cp-tick' },
+        {
+          x: px(tick),
+          y: PAD + SIZE + 6,
+          'text-anchor': 'middle',
+          'dominant-baseline': 'hanging',
+          class: 'cp-tick',
+          'data-fs': TICK_FS,
+        },
         String(tick),
       ),
       svgEl(
         'text',
-        { x: PAD - 6, y: py(tick) + 3, 'text-anchor': 'end', class: 'cp-tick' },
+        {
+          x: PAD - 6,
+          y: py(tick),
+          'text-anchor': 'end',
+          'dominant-baseline': 'central',
+          class: 'cp-tick',
+          'data-fs': TICK_FS,
+        },
         String(tick),
       ),
     );
@@ -217,10 +287,21 @@ function axes(): SVGGElement {
   g.append(
     svgEl(
       'text',
-      { x: PAD + SIZE - 6, y: PAD + SIZE - 8, 'text-anchor': 'end', class: 'cp-axis-label' },
+      { x: PAD + SIZE - 6, y: PAD + SIZE - 8, 'text-anchor': 'end', class: 'cp-axis-label', 'data-fs': TICK_FS },
       'x',
     ),
-    svgEl('text', { x: PAD + 8, y: PAD + 14, 'text-anchor': 'start', class: 'cp-axis-label' }, 'y'),
+    svgEl(
+      'text',
+      {
+        x: PAD + 8,
+        y: PAD + 6,
+        'text-anchor': 'start',
+        'dominant-baseline': 'hanging',
+        class: 'cp-axis-label',
+        'data-fs': TICK_FS,
+      },
+      'y',
+    ),
   );
   return g;
 }

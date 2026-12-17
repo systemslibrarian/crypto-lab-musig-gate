@@ -319,6 +319,31 @@ test.describe('the drawable group', () => {
     expect(errors).toEqual([]);
   });
 
+  test('its labels stay readable on a phone, and each digit stays inside its marker', async ({ page }) => {
+    for (const width of [360, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('./#keyagg');
+      const plot = page.locator('#panel-keyagg .curve-plot');
+      await expect(plot).toBeVisible();
+      // The plot is a scaled picture: measure what is actually drawn, in screen px.
+      await expect
+        .poll(async () => plot.locator('.cp-tick').first().evaluate((t) => t.getBoundingClientRect().height))
+        .toBeGreaterThanOrEqual(12);
+      const misplaced = await plot.evaluate((svg) => {
+        const bad: string[] = [];
+        for (const text of svg.querySelectorAll('.cp-num, .cp-agg-label')) {
+          const circle = text.previousElementSibling as SVGCircleElement;
+          const t = text.getBoundingClientRect();
+          const c = circle.getBoundingClientRect();
+          const inside = t.left >= c.left - 0.5 && t.right <= c.right + 0.5 && t.top >= c.top - 0.5 && t.bottom <= c.bottom + 0.5;
+          if (!inside) bad.push(`${text.textContent} at ${svg.getBoundingClientRect().width}px`);
+        }
+        return bad;
+      });
+      expect(misplaced).toEqual([]);
+    }
+  });
+
   test('is explicit that it is the discrete group, not the textbook curve', async ({ page }) => {
     await page.goto('.');
     await page.locator('#tab-keyagg').click();
