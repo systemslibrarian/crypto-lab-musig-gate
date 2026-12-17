@@ -1017,7 +1017,11 @@ test.describe('chrome and navigation', () => {
     await expect(section).toBeVisible();
     await expect(section.getByRole('heading', { name: 'Further reading', exact: true })).toBeVisible();
     await expect(section.locator('.reading-list > li')).toHaveCount(5);
-    for (const href of await section.getByRole('link').evaluateAll((els) => els.map((a) => a.getAttribute('href')))) {
+    // A CSS locator, not getByRole('link'): on this exhibit, Firefox crashes the page when the
+    // role engine's match is passed to evaluateAll. The page itself is fine (see the test below).
+    const links = page.locator('#further-reading a');
+    await expect(links).toHaveCount(5);
+    for (const href of await links.evaluateAll((els) => els.map((a) => a.getAttribute('href')))) {
       expect(href).toMatch(/^https:\/\/doi\.org\/10\./);
     }
     // It sits outside the tab panels, so switching exhibits never hides it.
