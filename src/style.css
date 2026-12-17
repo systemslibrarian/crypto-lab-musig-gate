@@ -182,7 +182,7 @@ body {
 .cl-hero-sub{margin:.4rem 0 0;font-size:clamp(.9rem,1.6vw,1.05rem);letter-spacing:.01em;opacity:.85;}
 .cl-hero-desc{margin:.55rem 0 0;font-size:1rem;line-height:1.5;color:var(--text-dim);max-width:60ch;}
 .cl-hero-why{flex:0 1 min(40%,26rem);min-width:min(100%,15rem);border:1px solid var(--border);border-radius:10px;padding:.85rem 1.05rem;background:color-mix(in oklab,var(--accent) 6%,transparent);}
-.cl-hero-why-label{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;}
+.cl-hero-why-label{display:block;font-size: 0.78rem;font-weight:700;letter-spacing:.14em;}
 .cl-hero-why-text{margin:.35rem 0 0;font-size:.95rem;line-height:1.5;}
 @media (max-width:640px){.cl-hero{flex-direction:column;}.cl-hero-why{flex-basis:auto;width:100%;}.cl-hero-main{flex-basis:auto;min-width:0;}}
 /* Local fixes to the managed block: the 20rem min-width overflows a 320px
@@ -227,7 +227,7 @@ body {
 }
 .tour-head { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
 .tour-tag {
-  font-size: 0.68rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   color: var(--accent-text);
@@ -264,7 +264,7 @@ body {
   margin: 1rem 0;
 }
 .predict-tag {
-  font-size: 0.68rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   color: var(--accent-text);
@@ -351,7 +351,7 @@ body {
 .mono-input.match-bad { border-color: var(--bad); border-width: 2px; }
 
 /* ---------- causal emphasis ---------- */
-.collapse-op { display: block; font-size: 0.66rem; color: var(--text-dim); line-height: 1.2; }
+.collapse-op { display: block; font-size: 0.82rem; font-weight: 400; color: var(--text-dim); line-height: 1.3; }
 .dep-chain {
   display: flex;
   flex-wrap: wrap;
@@ -364,7 +364,7 @@ body {
 }
 .dep-node {
   font-family: var(--mono);
-  font-size: 0.76rem;
+  font-size: 0.84rem;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -430,7 +430,7 @@ body {
 .term-aside dt { font-weight: 700; margin: 0 0 0.15rem; }
 .term-aside dd { margin: 0; color: var(--text-dim); }
 .term-aside-tag {
-  font-size: 0.68rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   color: var(--text-dim);
@@ -443,7 +443,7 @@ body {
   align-items: center;
   gap: 0.5rem;
   margin: 0.6rem 0 0;
-  font-size: 0.82rem;
+  font-size: 0.88rem;
 }
 .byte-mode-label { font-weight: 600; color: var(--text-dim); }
 /* The group used to draw the only edge — one `--border` rectangle, 1.52:1
@@ -458,7 +458,7 @@ body {
 }
 .seg-btn {
   font: inherit;
-  font-size: 0.8rem;
+  font-size: 0.86rem;
   font-weight: 600;
   padding: 0.3rem 0.7rem;
   background: var(--surface);
@@ -472,7 +472,7 @@ body {
 .seg-btn[aria-pressed="true"] { background: var(--accent-strong); color: var(--accent-ink); }
 .value-with-copy { display: flex; gap: 0.5rem; align-items: flex-start; }
 .value-with-copy .field-value { flex: 1 1 auto; }
-.copy-btn { font-size: 0.78rem; white-space: nowrap; padding: 0.3rem 0.6rem; }
+.copy-btn { font-size: 0.84rem; white-space: nowrap; padding: 0.3rem 0.6rem; }
 
 /* ---------- panels ---------- */
 .panel-intro h2 { font-size: 1.35rem; margin: 0 0 0.5rem; }
@@ -492,7 +492,7 @@ body {
 .input-row { display: flex; gap: 0.6rem; flex-wrap: wrap; align-items: center; }
 .action-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
 .preset-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.3rem 0; }
-.help { font-size: 0.84rem; color: var(--text-dim); margin: 0.15rem 0 0; }
+.help { font-size: 0.9rem; color: var(--text-dim); margin: 0.15rem 0 0; }
 .range-value {
   font-family: var(--mono);
   font-weight: 700;
@@ -520,11 +520,11 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.
 /* ---------- output / fields ---------- */
 .output { display: grid; gap: 1rem; margin-top: 0.5rem; }
 .field { display: grid; gap: 0.2rem; }
-.field-label { font-size: 0.8rem; font-weight: 600; color: var(--text-dim); }
+.field-label { font-size: 0.86rem; font-weight: 600; color: var(--text-dim); }
 .field-sub { font-weight: 400; }
 .field-value {
   font-family: var(--mono);
-  font-size: 0.8rem;
+  font-size: 0.86rem;
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -545,7 +545,7 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.
 }
 .collapse-row {
   display: grid;
-  grid-template-columns: 8.5rem 1fr 1.4rem minmax(7rem, 12rem);
+  grid-template-columns: 8.5rem 1fr minmax(6.5rem, 8.5rem) minmax(7rem, 12rem);
   gap: 0.6rem;
   align-items: center;
   padding: 0.45rem 0;
@@ -554,16 +554,16 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.
 .collapse-row:first-child { border-top: none; }
 .collapse-head { display: grid; }
 .collapse-label { font-weight: 700; font-size: 0.88rem; }
-.collapse-unit { font-size: 0.74rem; color: var(--text-dim); }
+.collapse-unit { font-size: 0.82rem; color: var(--text-dim); }
 .collapse-parts { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .collapse-arrow { text-align: center; color: var(--accent-text); font-weight: 700; }
-.collapse-pending { font-size: 0.8rem; color: var(--text-dim); font-style: italic; }
+.collapse-pending { font-size: 0.86rem; color: var(--text-dim); font-style: italic; }
 .chip {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   font-family: var(--mono);
-  font-size: 0.72rem;
+  font-size: 0.82rem;
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -585,7 +585,9 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.
 .chip-agg .chip-idx { color: var(--accent-ink); border-right-color: var(--accent-ink); }
 @media (max-width: 640px) {
   .collapse-row { grid-template-columns: 1fr; }
-  .collapse-arrow { text-align: left; transform: rotate(90deg); width: 1.4rem; }
+  /* Turn only the arrow glyph downward; the operation text beside it stays level and readable. */
+  .collapse-arrow { display: flex; align-items: center; gap: 0.5rem; text-align: left; }
+  .collapse-arrow > [aria-hidden="true"] { display: inline-block; transform: rotate(90deg); }
 }
 
 /* ---------- step cards ---------- */
@@ -601,7 +603,7 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.
 .step-body { display: grid; gap: 0.7rem; }
 .step-progress { font-size: 0.85rem; color: var(--text-dim); margin-left: auto; }
 .trace-tag {
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   color: var(--accent-text);
@@ -716,7 +718,7 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.
   display: inline-flex;
   align-items: center;
   font-weight: 700;
-  font-size: 0.76rem;
+  font-size: 0.84rem;
   border-radius: 999px;
   padding: 0.15rem 0.6rem;
   border: 1px solid var(--border);
@@ -730,16 +732,16 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.
 
 /* ---------- tables ---------- */
 .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; }
-.kat-table { border-collapse: collapse; width: 100%; font-size: 0.84rem; }
+.kat-table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
 .kat-table th, .kat-table td {
   text-align: left;
   padding: 0.45rem 0.6rem;
   border-bottom: 1px solid var(--border);
   vertical-align: top;
 }
-.kat-table thead th { background: var(--surface-2); font-size: 0.78rem; }
+.kat-table thead th { background: var(--surface-2); font-size: 0.84rem; }
 .kat-table tbody tr:last-child td { border-bottom: none; }
-.kat-table code { font-size: 0.78rem; overflow-wrap: anywhere; }
+.kat-table code { font-size: 0.84rem; overflow-wrap: anywhere; }
 
 /* ---------- disclosures & learner checks ---------- */
 #app summary { cursor: pointer; font-weight: 600; }
@@ -769,7 +771,7 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.
   padding: 1rem;
 }
 .kat-group h3 { margin: 0; font-size: 1.05rem; display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; }
-.kat-file { margin: 0; font-size: 0.78rem; }
+.kat-file { margin: 0; font-size: 0.84rem; }
 .kat-file code { background: var(--surface-2); padding: 0.1em 0.4em; border-radius: 4px; }
 .kat-list { display: grid; gap: 0.4rem; }
 .kat-item { border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); }
@@ -782,7 +784,7 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.
   list-style-position: inside;
   font-weight: 500;
 }
-.kat-kind { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; color: var(--text-dim); }
+.kat-kind { font-size: 0.82rem; font-weight: 700; letter-spacing: 0.06em; color: var(--text-dim); }
 .kat-case { color: var(--text); font-size: 0.86rem; flex: 1 1 14rem; }
 .kat-ok { border-left: 3px solid var(--ok); }
 .kat-bad { border-left: 3px solid var(--bad); }
@@ -883,7 +885,7 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.
 .cp-agg { fill: var(--ok); stroke: var(--bg); stroke-width: 2; }
 .cp-agg-label { fill: var(--accent-ink); font-size: 11px; font-weight: 700; font-family: var(--mono); }
 :root[data-theme="light"] .cp-agg-label { fill: #ffffff; }
-.cp-legend { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; font-size: 0.8rem; color: var(--text-dim); }
+.cp-legend { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; font-size: 0.86rem; color: var(--text-dim); }
 .cp-swatch {
   display: inline-block;
   width: 0.7rem;
@@ -896,7 +898,7 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.
 .cp-swatch-agg { background: var(--ok); }
 .cp-swatch-path { width: 1.1rem; height: 0; border-radius: 0; border-top: 3px solid var(--accent-strong); }
 .cp-swatch-naive { border: 2px dashed var(--bad); }
-.cp-caption-text { display: block; margin-top: 0.4rem; font-size: 0.82rem; color: var(--text-dim); }
+.cp-caption-text { display: block; margin-top: 0.4rem; font-size: 0.88rem; color: var(--text-dim); }
 
 /* ---------- Wagner forgery ---------- */
 .wagner-block { display: grid; gap: 0.7rem; }
@@ -910,7 +912,7 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.
   padding: 0.45rem 0.7rem;
   min-width: 7rem;
 }
-.wagner-stat-label { font-size: 0.72rem; color: var(--text-dim); font-weight: 600; }
+.wagner-stat-label { font-size: 0.82rem; color: var(--text-dim); font-weight: 600; }
 .wagner-stat-value { font-family: var(--mono); font-weight: 700; font-size: 0.95rem; }
 .wagner-stats { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .control-inline { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.86rem; font-weight: 600; }
