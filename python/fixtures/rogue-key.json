@@ -1,0 +1,93 @@
+{
+  "source": "BIP-327 (https://github.com/bitcoin/bips/blob/master/bip-0327.mediawiki), section Key Aggregation, and BIP-340 (https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki), sections Default Signing and Verification. bip340_rows are rows 0, 1, 5 and 6 of bip-0340/test-vectors.csv; key_agg_cases are the first two valid cases of bip-0327/vectors/key_agg_vectors.json, copied verbatim; not_a_point is pubkeys[3] of that file.",
+  "computed_with": "A standalone scratch script that imports the published reference implementations bip-0340/reference.py and bip-0327/reference.py from github.com/bitcoin/bips (they share no code with this lab or this kit). Both passed their own published vectors first (all BIP-340 rows, all KeyAgg cases). The fixed secrets are SHA-256 of labelled texts, reduced mod n. The signatures use BIP-340 Default Signing with the aux_rand given here. Each naive aggregate key is the plain sum of points; each BIP-327 aggregate key is key_agg() of the three keys in the order honest_keys, then the third key.",
+  "honest_secrets": [
+    "01bc23c6f28d96ece6f10f9c9f7f89648d2b3ea5fc14cc5ea587c200933e5997",
+    "2d3cf07cbcd1f30072c49286f224b9240e0ef0bcac38f9f6e1ae43ca026e1cec"
+  ],
+  "honest_keys": [
+    "0203090350121154868cfd0fd7abe37c83c96ead7c0e93a35af3753e56d64e05d3",
+    "0233b6f171440baab14d075f0a874b3d0195bc29153beac79d75e58dc7ad77684e"
+  ],
+  "message": "fbe28d52f9a8064dfd6b09b8ed5dcfde349c6401afdb0e8448ec67d6ff43706d",
+  "aux_rand": "ed50fd65e725e876c1e55660e133b90e6ce38f9142a3e30fa487a76187ede794",
+  "rogue": {
+    "target_secret_t": "a5dc74dbb939148d4422656be14a22921ce0bac9979fa2b1bfbb0d58ead3c9f2",
+    "rogue_key": "02f4059f5d5a168fc065b736b5e8b05f443af4e97382819d2f9164b38955bf0b1c",
+    "signature": "737cdef5b525d51b58dc9bf9637706911e0ba047ba069b84596f4685e01ce3d8ce85c25092a56d7eb0d34fe33fc74fedf59f943ba5b43c2d882cfa6388d77a8c",
+    "naive_aggregate_key": "0a5243e31af04e5fd7c9f1b9cfc8caccb6e3af32398b0be798cfd69db984b61c",
+    "bip327_aggregate_key": "ab747d768795f45b876777452e9ac6158b7434b1a6b4207b12ad8e063bf41392"
+  },
+  "control": {
+    "comment": "t*G published without subtracting the honest keys; the same signature as rogue",
+    "third_key": "020a5243e31af04e5fd7c9f1b9cfc8caccb6e3af32398b0be798cfd69db984b61c",
+    "signature": "737cdef5b525d51b58dc9bf9637706911e0ba047ba069b84596f4685e01ce3d8ce85c25092a56d7eb0d34fe33fc74fedf59f943ba5b43c2d882cfa6388d77a8c",
+    "naive_aggregate_key": "5cfab7ea6ffbb6743db5c1413da6016eb09a4bb8a2182b4c313e75c113878afb",
+    "bip327_aggregate_key": "185116ba355c047e68de12c19fe4dfb77f1428b8a089d44cbae8176ad97d515a"
+  },
+  "honest_third_signer": {
+    "comment": "a real third signer; signed with the BIP-327 aggregate secret, which only the three secrets together give",
+    "secret": "e66f66db8c50f4367d5918b68f12169a82324b9ccccbbdf983086a4a5284193a",
+    "third_key": "033ff9bfb86d20d4eb6f4218ef8521798343122808c42c87f43e4b0b246a7950ce",
+    "bip327_coefficients": [
+      "c07d9a2aaf480943f702f4878135559495c12761b548d243e27a7539ae16a6f4",
+      "0000000000000000000000000000000000000000000000000000000000000001",
+      "ce4919198bfe433d38bbce64ac74f8f534af816c75c111bc9f54992ab44e8eb5"
+    ],
+    "signature": "75077f5734eea985094267607ca367ab0e6515ee93804cb984875c5b59a750f17aa584583b00f11a483e56a4f0bc0619c403d985fe235618960101174c17db1c",
+    "naive_aggregate_key": "bf9ec37122dc404831d2369fb32ab7b486c61bd7bdd2571ad65dc99cb7a99129",
+    "bip327_aggregate_key": "72549b6ae5d1d4aa7eb9505c45cc39bd12c20e54f80e164133070d314f4d7357"
+  },
+  "infinity_key": "03675b83ae9ed2de0f3c3197057187f2473633a200c9b26ca5c95efd639010197c",
+  "not_a_point": "020000000000000000000000000000000000000000000000000000000000000005",
+  "bip340_rows": {
+    "0": {
+      "public_key": "f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+      "message": "0000000000000000000000000000000000000000000000000000000000000000",
+      "signature": "e907831f80848d1069a5371b402410364bdf1c5f8307b0084c55f1ce2dca821525f66a4a85ea8b71e482a74f382d2ce5ebeee8fdb2172f477df4900d310536c0",
+      "valid": true,
+      "comment": ""
+    },
+    "1": {
+      "public_key": "dff1d77f2a671c5f36183726db2341be58feae1da2deced843240f7b502ba659",
+      "message": "243f6a8885a308d313198a2e03707344a4093822299f31d0082efa98ec4e6c89",
+      "signature": "6896bd60eeae296db48a229ff71dfe071bde413e6d43f917dc8dcf8c78de33418906d11ac976abccb20b091292bff4ea897efcb639ea871cfa95f6de339e4b0a",
+      "valid": true,
+      "comment": ""
+    },
+    "5": {
+      "public_key": "eefdea4cdb677750a420fee807eacf21eb9898ae79b9768766e4faa04a2d4a34",
+      "message": "243f6a8885a308d313198a2e03707344a4093822299f31d0082efa98ec4e6c89",
+      "signature": "6cff5c3ba86c69ea4b7376f31a9bcb4f74c1976089b2d9963da2e5543e17776969e89b4c5564d00349106b8497785dd7d1d713a8ae82b32fa79d5f7fc407d39b",
+      "valid": false,
+      "comment": "public key not on the curve"
+    },
+    "6": {
+      "public_key": "dff1d77f2a671c5f36183726db2341be58feae1da2deced843240f7b502ba659",
+      "message": "243f6a8885a308d313198a2e03707344a4093822299f31d0082efa98ec4e6c89",
+      "signature": "fff97bd5755eeea420453a14355235d382f6472f8568a18b2f057a14602975563cc27944640ac607cd107ae10923d9ef7a73c643e166be5ebeafa34b1ac553e2",
+      "valid": false,
+      "comment": "has_even_y(R) is false"
+    }
+  },
+  "key_agg_cases": [
+    {
+      "keys": [
+        "02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+        "03dff1d77f2a671c5f36183726db2341be58feae1da2deced843240f7b502ba659",
+        "023590a94e768f8e1815c2f24b4d80a8e3149316c3518ce7b7ad338368d038ca66"
+      ],
+      "aggregate_key": "90539eede565f5d054f32cc0c220126889ed1e5d193baf15aef344fe59d4610c",
+      "naive_aggregate_key": "eb078e96f15991503b6ed678df191a9b252759cc636e22fa32c618e5eff8cdc5"
+    },
+    {
+      "keys": [
+        "023590a94e768f8e1815c2f24b4d80a8e3149316c3518ce7b7ad338368d038ca66",
+        "03dff1d77f2a671c5f36183726db2341be58feae1da2deced843240f7b502ba659",
+        "02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9"
+      ],
+      "aggregate_key": "6204de8b083426dc6eaf9502d27024d53fc826bf7d2012148a0575435df54b2b",
+      "naive_aggregate_key": "eb078e96f15991503b6ed678df191a9b252759cc636e22fa32c618e5eff8cdc5"
+    }
+  ]
+}

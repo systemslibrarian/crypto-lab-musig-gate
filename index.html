@@ -189,6 +189,7 @@
           </p>
         </aside>
       </div>
+      <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
 
       <div id="tour-host"></div>
 
@@ -199,6 +200,7 @@
           <button class="tab-btn" role="tab" id="tab-rogue" aria-selected="false" aria-controls="panel-rogue" data-panel="rogue" tabindex="-1">Rogue Key Attack</button>
           <button class="tab-btn" role="tab" id="tab-nonce" aria-selected="false" aria-controls="panel-nonce" data-panel="nonce" tabindex="-1">Why Two Nonces</button>
           <button class="tab-btn" role="tab" id="tab-vectors" aria-selected="false" aria-controls="panel-vectors" data-panel="vectors" tabindex="-1">BIP-327 Vectors</button>
+          <button class="tab-btn" role="tab" id="tab-challenge" aria-selected="false" aria-controls="panel-challenge" data-panel="challenge" tabindex="-1">Challenge</button>
         </div>
         <div id="byte-mode-host"></div>
       </nav>
@@ -209,6 +211,9 @@
         <section id="panel-rogue" class="panel" role="tabpanel" aria-labelledby="tab-rogue" tabindex="0" hidden></section>
         <section id="panel-nonce" class="panel" role="tabpanel" aria-labelledby="tab-nonce" tabindex="0" hidden></section>
         <section id="panel-vectors" class="panel" role="tabpanel" aria-labelledby="tab-vectors" tabindex="0" hidden></section>
+        <section id="panel-challenge" class="panel challenge-shell" role="tabpanel" aria-labelledby="tab-challenge" tabindex="0" hidden>
+          <div id="challenge"></div>
+        </section>
       </main>
 
       <!-- Static, so the sources read without JavaScript and survive a panel that fails to render. -->

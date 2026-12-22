@@ -48,6 +48,13 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'], colorScheme: 'dark' },
     },
     {
+      // The Python Challenge runs real Python in the page. Its rules and verdicts do not vary by
+      // browser, so it runs in Chromium only; `npm run test:e2e:all` (the e2e job) includes it.
+      name: 'challenge',
+      testMatch: /challenge\.spec\.ts/,
+      use: { ...devices['Desktop Chrome'] },
+    },
+    {
       name: 'flows-desktop',
       testMatch: /flows\.spec\.ts/,
       use: { ...devices['Desktop Chrome'] },

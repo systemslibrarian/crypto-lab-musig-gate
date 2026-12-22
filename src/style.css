@@ -417,6 +417,9 @@ body {
   padding-left: 1.1rem;
 }
 .tab-btn[data-panel='vectors'].active { border-left-color: var(--accent-strong); }
+/* The Challenge, last, is an exercise and not a chapter either. A gap sets it apart: a painted
+   divider would be its only edge, and --border cannot give that edge the 3:1 of SC 1.4.11. */
+.tab-btn[data-panel='challenge'] { margin-left: 0.7rem; }
 
 /* ---------- the one term a stage needs ---------- */
 .term-aside {
@@ -944,6 +947,53 @@ input[type="checkbox"] { accent-color: var(--accent); width: 1.05rem; height: 1.
 .reading-list a { overflow-wrap: anywhere; }
 .reading-refs { font-weight: 700; color: var(--accent-text); }
 .reading-why { margin: 0.3rem 0 0; color: var(--text-dim); max-width: 75ch; }
+
+/* ---------- Student Challenge (the shared panel brings its own stylesheet) ---------- */
+/* The callout follows the hero; the panel is the last tab, #panel-challenge. */
+#app > .challenge-callout {
+  margin: 0 0 1.25rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent-tint);
+}
+#app > .challenge-callout a { font-weight: 700; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--accent-strong);
+  --student-accent-hover: var(--accent-text);
+  --student-accent-ink: var(--accent-ink);
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--surface-2);
+  --student-surface: var(--surface);
+  --student-surface-2: var(--surface-2);
+  --student-surface-3: var(--border);
+  --student-border: var(--border);
+  --student-border-strong: var(--control-border);
+  --student-text: var(--text);
+  --student-text-dim: var(--text-dim);
+  --student-text-muted: var(--text-dim);
+  --student-neutral: var(--text-dim);
+  --student-neutral-bg: var(--surface-2);
+  --student-ok: var(--ok);
+  --student-ok-bg: var(--ok-bg);
+  --student-ok-ink: var(--ok-text);
+  --student-warning: var(--alarm-text);
+  --student-warning-bg: var(--alarm-bg);
+  --student-alarm: var(--bad);
+  --student-alarm-bg: var(--bad-bg);
+  --student-alarm-ink: var(--bad-text);
+  --student-mono: var(--mono);
+  --student-display: var(--sans);
+  /* The box of an exhibit's .controls card: the same border, radius and padding. */
+  box-sizing: border-box;
+  padding: 1.1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+/* The sticky site header must not cover the panel's title when a link opens it. A #challenge
+   link scrolls to the tab panel, and a shared-program link scrolls to #challenge inside it. */
+.challenge-shell, #challenge { scroll-margin-top: 5rem; }
 
 /* ---------- footer ---------- */
 .scripture-footer {

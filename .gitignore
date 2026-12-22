@@ -9,3 +9,4 @@ CRYPTO-LAB-TEMPLATE*.md
 brief.txt
 # Review notes kept locally, not part of the shipped demo
 chat.md
+__pycache__/

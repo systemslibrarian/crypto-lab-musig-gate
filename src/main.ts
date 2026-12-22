@@ -6,6 +6,7 @@ import { renderKeyAggPanel } from './ui/keyaggPanel.js';
 import { renderRoguePanel } from './ui/roguePanel.js';
 import { renderNoncePanel } from './ui/noncePanel.js';
 import { renderVectorsPanel } from './ui/vectorsPanel.js';
+import { mountMusigGateChallenge } from './student-challenge.js';
 
 const renderers: Record<PanelKey, (root: HTMLElement) => void> = {
   session: renderSessionPanel,
@@ -17,7 +18,10 @@ const renderers: Record<PanelKey, (root: HTMLElement) => void> = {
 
 const rendered = new Set<PanelKey>();
 
-function panelEl(key: PanelKey): HTMLElement {
+/** The five exhibits, and last the Python Challenge, which is not an exhibit of the tour. */
+type TabKey = PanelKey | 'challenge';
+
+function panelEl(key: TabKey): HTMLElement {
   return document.getElementById(`panel-${key}`) as HTMLElement;
 }
 
@@ -55,21 +59,60 @@ function ensureRendered(key: PanelKey): void {
   rendered.add(key);
 }
 
-function selectTab(key: PanelKey): void {
+let challengeMounted = false;
+
+/**
+ * The Challenge is mounted once, the first time its tab opens, and never drawn again: a
+ * student's program survives every change of tab, the tour's "Start over" included. Python
+ * itself loads only on the first Run.
+ */
+function mountChallenge(): void {
+  if (challengeMounted) return;
+  challengeMounted = true;
+  const mountPoint = document.getElementById('challenge') as HTMLElement;
+  try {
+    mountMusigGateChallenge(mountPoint);
+  } catch (err) {
+    console.error('the Challenge failed to mount', err);
+    mountPoint.replaceChildren(
+      verdict('fail', 'The Challenge could not be loaded. Reload this page to try again.', 'Error'),
+    );
+  }
+}
+
+function selectTab(key: TabKey): void {
   for (const tab of document.querySelectorAll<HTMLButtonElement>('.tab-btn')) {
     const isActive = tab.dataset.panel === key;
     tab.setAttribute('aria-selected', String(isActive));
     tab.tabIndex = isActive ? 0 : -1;
     tab.classList.toggle('active', isActive);
-    panelEl(tab.dataset.panel as PanelKey).hidden = !isActive;
+    panelEl(tab.dataset.panel as TabKey).hidden = !isActive;
   }
-  ensureRendered(key);
+  if (key === 'challenge') mountChallenge();
+  else ensureRendered(key);
+}
+
+/** #challenge and the two older names of the Challenge link. */
+const CHALLENGE_HASHES = ['#challenge', '#student-adversary', '#attack-challenge'];
+
+/**
+ * A tab opened by hand: the Challenge puts #challenge in the address, so the link can be
+ * shared, and any other tab takes it out again. Exhibit links such as #rogue are left alone,
+ * as before.
+ */
+function openTabByHand(key: TabKey): void {
+  if (key === 'challenge') {
+    if (location.hash !== '#challenge') history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+  } else if (CHALLENGE_HASHES.includes(location.hash)) {
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  selectTab(key);
 }
 
 function wireTabs(): void {
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tab-btn'));
   tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => selectTab(tab.dataset.panel as PanelKey));
+    tab.addEventListener('click', () => openTabByHand(tab.dataset.panel as TabKey));
     // Roving-tabindex arrow-key navigation across the tablist (WAI-ARIA pattern).
     tab.addEventListener('keydown', (e) => {
       let next = -1;
@@ -80,7 +123,7 @@ function wireTabs(): void {
       if (next >= 0) {
         e.preventDefault();
         tabs[next].focus();
-        selectTab(tabs[next].dataset.panel as PanelKey);
+        openTabByHand(tabs[next].dataset.panel as TabKey);
       }
     });
   });
@@ -165,6 +208,7 @@ function markTourProgress(progress: TourProgress): void {
 const STEP_HASH = /^#step-(\d+)$/;
 
 function openFromHash(hash: string = location.hash): boolean {
+  if (openChallengeFromHash(hash)) return true;
   const step = STEP_HASH.exec(hash);
   if (step && tour) {
     // 1-based in the URL because the interface counts stops from 1.
@@ -174,6 +218,21 @@ function openFromHash(hash: string = location.hash): boolean {
   const key = hash.replace(/^#/, '') as PanelKey;
   if (!(key in renderers)) return false;
   selectTab(key);
+  return true;
+}
+
+/**
+ * #challenge, its two older names and shared-program links (#share=...) open the Challenge tab,
+ * at page load and on every hash change. The older names become #challenge. The panel is mounted
+ * synchronously, so the page has its final height before it scrolls.
+ */
+function openChallengeFromHash(hash: string): boolean {
+  const shared = hash.startsWith('#share=');
+  if (!shared && !CHALLENGE_HASHES.includes(hash)) return false;
+  if (!shared && hash !== '#challenge') history.replaceState(null, '', `${location.pathname}${location.search}#challenge`);
+  selectTab('challenge');
+  // A shared program link scrolls #challenge itself; the shared panel does that on mount.
+  if (!shared) requestAnimationFrame(() => panelEl('challenge').scrollIntoView({ block: 'start' }));
   return true;
 }
 

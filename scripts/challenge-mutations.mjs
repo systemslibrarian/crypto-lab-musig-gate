@@ -1,0 +1,163 @@
+/**
+ * One deliberate mistake per entry, in the code that decides who wins the Challenge.
+ * check-challenge-mutations.mjs applies them one at a time and requires the named test to fail.
+ */
+export const sourceFile = 'src/challenge/rogue-key.ts';
+export const testFile = 'src/challenge/rogue-key.test.ts';
+
+const contract = 'pins the contract and discloses the two honest public keys and the message, nothing else';
+const reference = 'reproduces the reference fixture and the published vectors with the lab’s own functions';
+const fresh = 'is won by the rogue-key attack in fresh games and never by an honest third key';
+const newGame = 'makes new honest signers and a new message for every game';
+const conditions = 'needs a curve point, a naive accept and a BIP-327 refusal, each on its own';
+const explain = 'names the first thing that went wrong in plain words';
+const errors = 'stops the game on a wrong return shape, a wrong length, an argument to info() or too many calls';
+const record = 'records the group, the answer and both verifier decisions with the result';
+
+export const mutations = [
+  // The win conditions, each removed or loosened on its own.
+  { name: 'any 33 bytes count as a curve point', owner: conditions,
+    before: '    keyIsPoint = false;',
+    after: '    keyIsPoint = true;' },
+  { name: 'the naive verdict is ignored', owner: conditions,
+    before: 'const naiveAccepts = naive !== null && naive.valid;',
+    after: 'const naiveAccepts = naive !== null;' },
+  { name: 'the BIP-327 verdict is ignored', owner: conditions,
+    before: 'const fixedRejects = fixed === null || !fixed.valid;',
+    after: 'const fixedRejects = true;' },
+  { name: 'the naive accept is dropped from the win', owner: conditions,
+    before: 'won: naiveAccepts && fixedRejects,',
+    after: 'won: fixedRejects,' },
+  { name: 'the BIP-327 refusal is dropped from the win', owner: conditions,
+    before: 'won: naiveAccepts && fixedRejects,',
+    after: 'won: naiveAccepts,' },
+  { name: 'the fixed rule is the naive sum in real games', owner: fresh,
+    before: "fixedRule: AggregationRule = 'bip327',",
+    after: "fixedRule: AggregationRule = 'naive'," },
+  { name: 'the fixed rule ignores the rule it is given', owner: conditions,
+    before: 'const fixedKey = keyIsPoint ? aggregateKey(keys, fixedRule) : null;',
+    after: "const fixedKey = keyIsPoint ? aggregateKey(keys, 'bip327') : null;" },
+
+  // The key list and the message that both verifiers use.
+  { name: 'the honest keys are left out of the key list', owner: fresh,
+    before: 'const keys = [...group.honestKeys, answer.rogueKey];',
+    after: 'const keys = [answer.rogueKey];' },
+  { name: 'the student’s key goes first, not last', owner: conditions,
+    before: 'const keys = [...group.honestKeys, answer.rogueKey];',
+    after: 'const keys = [answer.rogueKey, ...group.honestKeys];' },
+  { name: 'the naive verifier checks another message', owner: conditions,
+    before: 'const naive = naiveKey ? verify(answer.signature, group.message, naiveKey) : null;',
+    after: 'const naive = naiveKey ? verify(answer.signature, new Uint8Array(MESSAGE_BYTES), naiveKey) : null;' },
+  { name: 'the BIP-327 verifier checks another message', owner: conditions,
+    before: 'const fixed = fixedKey ? verify(answer.signature, group.message, fixedKey) : null;',
+    after: 'const fixed = fixedKey ? verify(answer.signature, new Uint8Array(MESSAGE_BYTES), fixedKey) : null;' },
+  { name: 'both rules use BIP-327', owner: reference,
+    before: "return xbytes(rule === 'naive' ? naiveKeyAgg([...keys]) : keyAgg([...keys]).Q);",
+    after: 'return xbytes(keyAgg([...keys]).Q);' },
+  { name: 'an aggregate key at infinity crashes the judge', owner: conditions,
+    before: '  } catch {\n    return null;\n  }',
+    after: '  } catch (error) {\n    throw error;\n  }' },
+
+  // Which failure is named first.
+  { name: 'a key that is no point is explained as something else', owner: explain,
+    before: 'if (!result.keyIsPoint) {',
+    after: 'if (false) {' },
+  { name: 'the infinity case is explained as a refusal', owner: explain,
+    before: 'if (result.naiveKey === null) {',
+    after: 'if (false) {' },
+  { name: 'a won game is explained as a loss', owner: explain,
+    before: 'if (result.won) {',
+    after: 'if (false) {' },
+  { name: 'a naive refusal is explained as a BIP-327 accept', owner: explain,
+    before: 'if (!result.naiveAccepts) {',
+    after: 'if (false) {' },
+  { name: 'a won game names the naive reason instead of the BIP-327 one', owner: explain,
+    before: 'and the same signature was refused there: ${result.fixed?.reason',
+    after: 'and the same signature was refused there: ${result.naive?.reason' },
+
+  // What each game makes new.
+  { name: 'every game has the same honest keys', owner: newGame,
+    before: 'cbytes(mul(G, randomScalar()))',
+    after: 'cbytes(mul(G, 7n))' },
+  { name: 'the two honest signers share one key', owner: newGame,
+    before: 'const honestKeys = Array.from({ length: HONEST_SIGNERS }, () => cbytes(mul(G, randomScalar())));',
+    after: 'const secret = randomScalar();\n  const honestKeys = Array.from({ length: HONEST_SIGNERS }, () => cbytes(mul(G, secret)));' },
+  { name: 'every game signs the same message', owner: newGame,
+    before: 'message: randomBytes(MESSAGE_BYTES) };',
+    after: 'message: new Uint8Array(MESSAGE_BYTES) };' },
+  { name: 'there are three honest signers', owner: contract,
+    before: 'export const HONEST_SIGNERS = 2;',
+    after: 'export const HONEST_SIGNERS = 3;' },
+  { name: 'the message is 16 bytes', owner: contract,
+    before: 'export const MESSAGE_BYTES = 32;',
+    after: 'export const MESSAGE_BYTES = 16;' },
+
+  // What info() discloses, and its limits.
+  { name: 'info() withholds an honest key', owner: contract,
+    before: 'honest_keys: group.honestKeys.map((key) => key.slice())',
+    after: 'honest_keys: group.honestKeys.slice(1).map((key) => key.slice())' },
+  { name: 'info() discloses one more value', owner: contract,
+    before: 'message: group.message.slice() };',
+    after: 'message: group.message.slice(), signers: group.honestKeys.length };' },
+  { name: 'more free calls than the page says', owner: contract,
+    before: 'export const INFO_LIMIT = 8;',
+    after: 'export const INFO_LIMIT = 9;' },
+  { name: 'the call limit is not enforced', owner: errors,
+    before: 'publicLimit: INFO_LIMIT,',
+    after: 'publicLimit: INFO_LIMIT + 1,' },
+  { name: 'info() accepts an argument', owner: errors,
+    before: 'if (!empty) throw',
+    after: 'if (false && !empty) throw' },
+  { name: 'info() is counted against a budget of zero', owner: contract,
+    before: 'counted: false,',
+    after: 'counted: true,' },
+  { name: 'info(None) is refused', owner: errors,
+    before: 'argument === null || ',
+    after: '' },
+  { name: 'info([]) and info(()) are refused', owner: errors,
+    before: ' || (Array.isArray(argument) && argument.length === 0)',
+    after: '' },
+
+  // Wrong answers must be errors, never losses or wins.
+  { name: 'one bytes value is not named as such', owner: errors,
+    before: 'if (raw instanceof Uint8Array) throw',
+    after: 'if (false) throw' },
+  { name: 'an answer with extra fields is accepted', owner: errors,
+    before: 'keys.length !== 2 || ',
+    after: '' },
+  { name: 'an answer with other field names is accepted', owner: errors,
+    before: " || !keys.includes('message') || !keys.includes('tag')",
+    after: '' },
+  { name: 'the key need not be bytes', owner: errors,
+    before: 'if (!(rogueKey instanceof Uint8Array)) throw',
+    after: 'if (false) throw' },
+  { name: 'the signature need not be bytes', owner: errors,
+    before: 'if (!(signature instanceof Uint8Array)) throw',
+    after: 'if (false) throw' },
+  { name: 'the key length is not checked', owner: errors,
+    before: 'if (rogueKey.length !== KEY_BYTES) {',
+    after: 'if (false) {' },
+  { name: 'the signature length is not checked', owner: errors,
+    before: 'if (signature.length !== SIGNATURE_BYTES) {',
+    after: 'if (false) {' },
+  { name: 'a key is 32 bytes', owner: contract,
+    before: 'export const KEY_BYTES = 33;',
+    after: 'export const KEY_BYTES = 32;' },
+  { name: 'a signature is 65 bytes', owner: contract,
+    before: 'export const SIGNATURE_BYTES = 64;',
+    after: 'export const SIGNATURE_BYTES = 65;' },
+
+  // The post-game record.
+  { name: 'the record shows the naive key as the BIP-327 key', owner: record,
+    before: 'bip327_aggregate_key: result.fixedKey ? bytesToHex(result.fixedKey) : null,',
+    after: 'bip327_aggregate_key: result.naiveKey ? bytesToHex(result.naiveKey) : null,' },
+  { name: 'the record says accept for every verdict', owner: record,
+    before: "check.valid ? 'accept' : 'reject'",
+    after: "'accept'" },
+  { name: 'the record shows the BIP-327 verdict as the naive one', owner: record,
+    before: 'naive_verifier: decision(result.naive),',
+    after: 'naive_verifier: decision(result.fixed),' },
+  { name: 'the record shows an honest key as the student’s key', owner: record,
+    before: 'your_key: bytesToHex(answer.rogueKey),',
+    after: 'your_key: bytesToHex(group.honestKeys[0]!),' },
+];

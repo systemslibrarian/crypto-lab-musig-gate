@@ -781,8 +781,10 @@ test.describe('the tab strip is the lesson map', () => {
 
   test('the vectors tab is separated as evidence rather than a sixth chapter', async ({ page }) => {
     await page.goto('.');
-    // A divider, not a reordering — the tablist still contains only tabs.
-    await expect(page.locator('.tab-list > *')).toHaveCount(5);
+    // A divider, not a reordering — the tablist still contains only tabs: the five exhibits
+    // and, last, the Python Challenge.
+    await expect(page.locator('.tab-list > *')).toHaveCount(6);
+    await expect(page.locator('.tab-list > :last-child')).toHaveText('Challenge');
     await expect(page.locator('.tab-list > :not([role="tab"])')).toHaveCount(0);
     const border = await page
       .locator('#tab-vectors')
@@ -1019,6 +1021,9 @@ test.describe('chrome and navigation', () => {
     await expect(page.locator('#tab-keyagg')).toHaveAttribute('aria-selected', 'true');
     await expect(page.locator('#panel-keyagg')).toBeVisible();
     await page.keyboard.press('End');
+    // The last tab is the Python Challenge; the vectors tab sits just before it.
+    await expect(page.locator('#tab-challenge')).toHaveAttribute('aria-selected', 'true');
+    await page.keyboard.press('ArrowLeft');
     await expect(page.locator('#tab-vectors')).toHaveAttribute('aria-selected', 'true');
   });
 

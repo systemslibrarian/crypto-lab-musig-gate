@@ -1,0 +1,274 @@
+{
+  "recordedAt": "2026-12-22T06:44:59.705Z",
+  "testFile": "src/challenge/rogue-key.test.ts",
+  "sourceSha256": "cae90991df588a858697c0680170ed092da50c15be0552f9f77eb1837f888e3b",
+  "baselineArtifactSha256": "4b51d99580f18075ea0f42cb2752fd9a7b06389f478958390f681aed07ea5d93",
+  "restoredArtifactSha256": "4b51d99580f18075ea0f42cb2752fd9a7b06389f478958390f681aed07ea5d93",
+  "mutations": [
+    {
+      "name": "any 33 bytes count as a curve point",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "eaefa4c71d17861d05b85c622b2f4d1a99041037b243a710ae9e0ff20415d637",
+      "failedTest": "needs a curve point, a naive accept and a BIP-327 refusal, each on its own"
+    },
+    {
+      "name": "the naive verdict is ignored",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "a30a5b3ccaa3798f719d48de07c14cd4462f982e0c60a5562120c3c6e3f7d1fb",
+      "failedTest": "needs a curve point, a naive accept and a BIP-327 refusal, each on its own"
+    },
+    {
+      "name": "the BIP-327 verdict is ignored",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "b703203dad9c0afb224d98a143c3d6dc5bc4cade1817f2d52a64d651e24c01e7",
+      "failedTest": "needs a curve point, a naive accept and a BIP-327 refusal, each on its own"
+    },
+    {
+      "name": "the naive accept is dropped from the win",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "bbde1d7ab184429014c898d6a7049987fa53f09d94a4b9ea4bb3f36ec52f053c",
+      "failedTest": "needs a curve point, a naive accept and a BIP-327 refusal, each on its own"
+    },
+    {
+      "name": "the BIP-327 refusal is dropped from the win",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "e12869733e2bdc3f2f43241a3aeec2d73974b3b9b4670bd00d5028a8462408ca",
+      "failedTest": "needs a curve point, a naive accept and a BIP-327 refusal, each on its own"
+    },
+    {
+      "name": "the fixed rule is the naive sum in real games",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "7d3d50ba7340a9664687e5757da441a61cec08c84e3608d951fdaf236fdadfe9",
+      "failedTest": "is won by the rogue-key attack in fresh games and never by an honest third key"
+    },
+    {
+      "name": "the fixed rule ignores the rule it is given",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "587ec35b263a410cc112fa5ebdf4080511136522636f1f74e6dbe67d5f8548ad",
+      "failedTest": "needs a curve point, a naive accept and a BIP-327 refusal, each on its own"
+    },
+    {
+      "name": "the honest keys are left out of the key list",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "bf07579a1b8ae7f877a913fc15d00eab9caa79dabfabf23ef7345dabe7c1f931",
+      "failedTest": "is won by the rogue-key attack in fresh games and never by an honest third key"
+    },
+    {
+      "name": "the student’s key goes first, not last",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "c377512d375c11055925332e1959e2983a9d23cf400c766ad67e4635e65247fc",
+      "failedTest": "needs a curve point, a naive accept and a BIP-327 refusal, each on its own"
+    },
+    {
+      "name": "the naive verifier checks another message",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "3ba0357953b92fbd0cc55dfa2380ac118d15fd259a4329c20bdd442566ca9d5e",
+      "failedTest": "needs a curve point, a naive accept and a BIP-327 refusal, each on its own"
+    },
+    {
+      "name": "the BIP-327 verifier checks another message",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "aface7a4bd01b6db7ef53d25d13c2a5c6853027c5a91955900b3a8ccb42cac0e",
+      "failedTest": "needs a curve point, a naive accept and a BIP-327 refusal, each on its own"
+    },
+    {
+      "name": "both rules use BIP-327",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "075fe55298de7fb51a5c6d11583af2a255b39bef4ade62e89c31d7b57e4e01d7",
+      "failedTest": "reproduces the reference fixture and the published vectors with the lab’s own functions"
+    },
+    {
+      "name": "an aggregate key at infinity crashes the judge",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "01c59414c5e6c7f26ddbffec2b5a3ab3b0a1b9a832d5a52c491bb785a14d6876",
+      "failedTest": "needs a curve point, a naive accept and a BIP-327 refusal, each on its own"
+    },
+    {
+      "name": "a key that is no point is explained as something else",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "9fdc77adf5d16d645b7bcbfcb2dd8c76ad718b4f818079d4fe9ae65aef260eaa",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "the infinity case is explained as a refusal",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "34a7bded6dea73cd73e71374b67af647ddc0dc2fb9adcecf5d2fd36c4ef6db41",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a won game is explained as a loss",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "7d5723e1195e26097b9df489f0ce4f7e9b1db9650f8b49890e57fc3f980bb674",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a naive refusal is explained as a BIP-327 accept",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "b5094c52ef5b5f22659a53ed04742d37e0ce221ebadc409770d41ddcd0a3f8e1",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a won game names the naive reason instead of the BIP-327 one",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "f70ddb743f0dc3d43f9e4e679382fb6fed56b3ab4753237e260e65827ec43350",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "every game has the same honest keys",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "cc3612dc2c390c9de727a5a610922debbf38a919db3b4170fd3368b757328429",
+      "failedTest": "makes new honest signers and a new message for every game"
+    },
+    {
+      "name": "the two honest signers share one key",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "36cf44aee491f25a66bc527acdbbc7d62118095ac68d065b030545223557c8e9",
+      "failedTest": "makes new honest signers and a new message for every game"
+    },
+    {
+      "name": "every game signs the same message",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "b00cfdf1af506db5ddb3f6277aa48adbae190f9d7abf9b2dfcd90dd735bf6c13",
+      "failedTest": "makes new honest signers and a new message for every game"
+    },
+    {
+      "name": "there are three honest signers",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "be14ed59257bde08bdb7885736a14a629f2747e6cc2bea1ebd5e510999a2f333",
+      "failedTest": "pins the contract and discloses the two honest public keys and the message, nothing else"
+    },
+    {
+      "name": "the message is 16 bytes",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "2011042ccfdd698a510ee1ad30112510aa500efc48add4ffdaf1d09fd2f060d6",
+      "failedTest": "pins the contract and discloses the two honest public keys and the message, nothing else"
+    },
+    {
+      "name": "info() withholds an honest key",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "61de795f3afb83fa11be7c753dcc0f8bc28183565623789f4ccdead56a53e6d3",
+      "failedTest": "pins the contract and discloses the two honest public keys and the message, nothing else"
+    },
+    {
+      "name": "info() discloses one more value",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "6dee379915262f8f9ac6c31943231f789305ce393082c550960d12f8945a4550",
+      "failedTest": "pins the contract and discloses the two honest public keys and the message, nothing else"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "e1b612ed64a760fe6a5be4a7a220906a0c444864f1621e24b010e30f8b32ab8b",
+      "failedTest": "pins the contract and discloses the two honest public keys and the message, nothing else"
+    },
+    {
+      "name": "the call limit is not enforced",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "4c13f0baa1adcd51c87722121d92a970a65dcfc79d5a3fa45a5072d79697a039",
+      "failedTest": "stops the game on a wrong return shape, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "79819a43e645d649ac2b5010ec5b077076ebce7064d57685745df6bb205fafc9",
+      "failedTest": "stops the game on a wrong return shape, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "info() is counted against a budget of zero",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "202cda67859192cec40b6f17dda9e5adcdb43ed70f662325742d49f58a4bfe9a",
+      "failedTest": "pins the contract and discloses the two honest public keys and the message, nothing else"
+    },
+    {
+      "name": "info(None) is refused",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "3ce791ec85da4afa6471fa3889029db4cec4bfec152cc784f396ad6c2b944d60",
+      "failedTest": "stops the game on a wrong return shape, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "info([]) and info(()) are refused",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "f7dd3d8e1c7fdce9a81a56af86f28077f73429d91d997151e3359ad481d537f3",
+      "failedTest": "stops the game on a wrong return shape, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "one bytes value is not named as such",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "0ac7e65b90453eacf4233c7cddbe89c2810360b164ede984054527fe507ed8d1",
+      "failedTest": "stops the game on a wrong return shape, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "an answer with extra fields is accepted",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "f925c9b9782f052da9612c7d4f1b802cade47beb5d2482ac07aa69233ec6ab79",
+      "failedTest": "stops the game on a wrong return shape, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "an answer with other field names is accepted",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "68026212e068a88d78b9c2a3d79adb48ddb4e245d48833a718932a428be6f15f",
+      "failedTest": "stops the game on a wrong return shape, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "the key need not be bytes",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "5ec00e4d5d97e4dffe5a262b16d3e9f1a4b80293aad60a4b7dc757f71e9466ec",
+      "failedTest": "stops the game on a wrong return shape, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "the signature need not be bytes",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "c747a48df6b5a2c198e97b09d01e5353169b4f308b48f5c90d3044ad1c46997b",
+      "failedTest": "stops the game on a wrong return shape, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "the key length is not checked",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "28c3fe226e4bc49acf17337e91b1369cc44b40a1d5b9c1ce0547608a81e6e373",
+      "failedTest": "stops the game on a wrong return shape, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "the signature length is not checked",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "1a097d23eade1d00722069a66e2f62cba06977a0e275dcf75070856a4b4198c5",
+      "failedTest": "stops the game on a wrong return shape, a wrong length, an argument to info() or too many calls"
+    },
+    {
+      "name": "a key is 32 bytes",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "be1dcb0fb1c64a8dad7c77c34682729a5957822059faf6e8a66e624a24e418f8",
+      "failedTest": "pins the contract and discloses the two honest public keys and the message, nothing else"
+    },
+    {
+      "name": "a signature is 65 bytes",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "8cca6e203be8060e4858cc8611b6222a0c6b35dd3a057ed34f493395a6c03749",
+      "failedTest": "pins the contract and discloses the two honest public keys and the message, nothing else"
+    },
+    {
+      "name": "the record shows the naive key as the BIP-327 key",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "cfeefe7c60f6895c11ce00ce5a59ec671bb96bff81a1cfd948077142a9132ba7",
+      "failedTest": "records the group, the answer and both verifier decisions with the result"
+    },
+    {
+      "name": "the record says accept for every verdict",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "98ff648f5a9e513ee833d14391749e371272cc6106093bde8fbda1c649e2dd43",
+      "failedTest": "records the group, the answer and both verifier decisions with the result"
+    },
+    {
+      "name": "the record shows the BIP-327 verdict as the naive one",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "529246c0c5f18f7fd94dcca4223802ede7ccc58dc051bff8093dd56452a86bb4",
+      "failedTest": "records the group, the answer and both verifier decisions with the result"
+    },
+    {
+      "name": "the record shows an honest key as the student’s key",
+      "file": "src/challenge/rogue-key.ts",
+      "artifactSha256": "ffc65a69f0e57c418948256539c080de1aab3d0a2d6289b2c72ceb9503887719",
+      "failedTest": "records the group, the answer and both verifier decisions with the result"
+    }
+  ],
+  "allKilled": true
+}
