@@ -1046,11 +1046,11 @@ test.describe('chrome and navigation', () => {
     const section = page.getByRole('region', { name: 'Further reading' });
     await expect(section).toBeVisible();
     await expect(section.getByRole('heading', { name: 'Further reading', exact: true })).toBeVisible();
-    await expect(section.locator('.reading-list > li')).toHaveCount(5);
+    await expect(section.locator('ul > li')).toHaveCount(8);
     // A CSS locator, not getByRole('link'): on this exhibit, Firefox crashes the page when the
     // role engine's match is passed to evaluateAll. The page itself is fine (see the test below).
     const links = page.locator('#further-reading a');
-    await expect(links).toHaveCount(5);
+    await expect(links).toHaveCount(8);
     for (const href of await links.evaluateAll((els) => els.map((a) => a.getAttribute('href')))) {
       expect(href).toMatch(/^https:\/\/doi\.org\/10\./);
     }
@@ -1063,7 +1063,7 @@ test.describe('chrome and navigation', () => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
     await page.goto('.');
-    await expect(page.locator('#further-reading .reading-list > li')).toHaveCount(5);
+    await expect(page.locator('#further-reading ul > li')).toHaveCount(8);
     await expect(page.locator('#further-reading')).toContainText('On the (in)Security of ROS');
     await context.close();
   });

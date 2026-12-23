@@ -1,0 +1,7 @@
+[
+  { "id": "frost-threshold", "title": "FROST Threshold" },
+  { "id": "schnorr-forge", "title": "Schnorr Forge" },
+  { "id": "dkg-gate", "title": "DKG Gate" },
+  { "id": "pairing-gate", "title": "Pairing Gate" },
+  { "id": "bitcoin-script", "title": "Bitcoin Script" }
+]

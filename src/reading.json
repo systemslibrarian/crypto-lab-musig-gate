@@ -1,0 +1,66 @@
+[
+  {
+    "label": "Signing Session",
+    "citation": "Claus-Peter Schnorr, “Efficient Signature Generation by Smart Cards,” Journal of Cryptology 4(3), 1991, pp. 161–174.",
+    "doi": "10.1007/bf00196725",
+    "catalogId": "CL17487",
+    "checkedUtc": "2026-12-23",
+    "note": "Signing Session: The original Schnorr signature scheme. Every session here ends in one ordinary Schnorr signature, in the BIP-340 form over secp256k1, which is why a plain single-signer verifier accepts it."
+  },
+  {
+    "label": "Key Aggregation, Rogue Key Attack, Why Two Nonces",
+    "citation": "Gregory Maxwell, Andrew Poelstra, Yannick Seurin and Pieter Wuille, “Simple Schnorr Multi-Signatures with Applications to Bitcoin,” Designs, Codes and Cryptography 87(9), 2019, pp. 2139–2164.",
+    "doi": "10.1007/s10623-019-00608-x",
+    "catalogId": "CL563",
+    "checkedUtc": "2026-12-17",
+    "note": "Key Aggregation: Where the key-aggregation coefficients come from: each key is weighted by a hash of the whole key list and that key, and the aggregate key is the weighted sum. BIP-327’s KeyAgg keeps this rule. Rogue Key Attack: Why naive aggregation (adding the keys) falls to a rogue-key attack, and the plain public-key model, in which signers never have to prove they know their secret keys. Why Two Nonces: The published scheme signs in three rounds. The note on its ePrint page (2018/068) explains that the two-round version first proposed was replaced after a flaw was found in its security proof."
+  },
+  {
+    "label": "Rogue Key Attack, Challenge",
+    "citation": "Thomas Ristenpart and Scott Yilek, “The Power of Proofs-of-Possession: Securing Multiparty Signatures against Rogue-Key Attacks,” Advances in Cryptology — EUROCRYPT 2007, 2007, pp. 228–245.",
+    "doi": "10.1007/978-3-540-72540-4_13",
+    "catalogId": "EP2007-0264",
+    "checkedUtc": "2026-12-23",
+    "note": "Rogue Key Attack: Rogue-key attacks on multiparty signatures and the defence by proofs of possession, in which each signer proves it knows the secret key of the public key it registers. BIP-327 works in the plain public-key model and needs no such proof; its key-aggregation coefficients stop the attack instead. Challenge: The key you publish, t·G − (P_1 + P_2), is one whose secret key nobody knows, so it could not pass a proof of possession."
+  },
+  {
+    "label": "Signing Session, Why Two Nonces",
+    "citation": "Jonas Nick, Tim Ruffing and Yannick Seurin, “MuSig2: Simple Two-Round Schnorr Multi-signatures,” Advances in Cryptology — CRYPTO 2021, 2021, pp. 189–221.",
+    "doi": "10.1007/978-3-030-84242-0_8",
+    "catalogId": "CL265",
+    "checkedUtc": "2026-12-17",
+    "note": "Signing Session: The two-round protocol this exhibit steps through: the first round (nonces) can run before the message is known, and the partial signatures sum to one ordinary Schnorr signature. BIP-327 fixes the exact hash tags, encodings and tweaking rules the lab implements. Why Two Nonces: The fix: each signer sends several nonces, combined with a coefficient computed from all of them. The main theorem is stated for four nonces in the random oracle model; the two-nonce version BIP-327 uses is proven with the algebraic group model added."
+  },
+  {
+    "label": "Signing Session",
+    "citation": "Jonas Nick, Tim Ruffing, Yannick Seurin and Pieter Wuille, “MuSig-DN: Schnorr Multi-Signatures with Verifiably Deterministic Nonces,” Proceedings of the 2020 ACM SIGSAC Conference on Computer and Communications Security (CCS), 2020, pp. 1717–1731.",
+    "doi": "10.1145/3372297.3417236",
+    "catalogId": "EP2020-1057",
+    "checkedUtc": "2026-12-23",
+    "note": "Signing Session: Why a multi-signature signer must never use one nonce twice, and why the deterministic nonces of single-signer schemes (RFC 6979) do not save it: an attacker can make an honest signer produce two different partial signatures with the same nonce and so learn its secret key. The session enforces the rule by zeroing each secret nonce once it is used; MuSig-DN instead derives the nonce from the message and all signers’ public keys and proves this with a zero-knowledge proof."
+  },
+  {
+    "label": "Why Two Nonces",
+    "citation": "Manu Drijvers, Kasra Edalatnejad, Bryan Ford, Eike Kiltz, Julian Loss, Gregory Neven and Igors Stepanovs, “On the Security of Two-Round Multi-Signatures,” 2019 IEEE Symposium on Security and Privacy, 2019, pp. 1084–1101.",
+    "doi": "10.1109/sp.2019.00050",
+    "catalogId": "EP2018-0417",
+    "checkedUtc": "2026-12-17",
+    "note": "Why Two Nonces: Finds flaws in the security proofs of the two-round, pairing-free schemes BCJ, MWLD and two-round MuSig, and gives sub-exponential attacks on them and on CoSi when sessions run concurrently. The four-session forgery here follows its generalised-birthday route."
+  },
+  {
+    "label": "Why Two Nonces",
+    "citation": "David Wagner, “A Generalized Birthday Problem,” Advances in Cryptology — CRYPTO 2002, 2002, pp. 288–304.",
+    "doi": "10.1007/3-540-45708-9_19",
+    "catalogId": "CL16180",
+    "checkedUtc": "2026-12-17",
+    "note": "Why Two Nonces: The k-tree algorithm the four-session forgery runs. With four lists it finds an n-bit sum in roughly 2^(n/3) work, which is why the lab narrows the challenge so the search finishes in a browser tab."
+  },
+  {
+    "label": "Why Two Nonces",
+    "citation": "Fabrice Benhamouda, Tancrède Lepoint, Julian Loss, Michele Orrù and Mariana Raykova, “On the (in)Security of ROS,” Journal of Cryptology 35(4), 2022, article 25.",
+    "doi": "10.1007/s00145-022-09436-0",
+    "catalogId": "EP2020-0945",
+    "checkedUtc": "2026-12-17",
+    "note": "Why Two Nonces: Solves the ROS problem in polynomial time once more than log p sessions run concurrently, breaking two-round MuSig, CoSi and blind Schnorr signatures, among others. The 256-session forgery here is this attack at the full 256-bit width."
+  }
+]

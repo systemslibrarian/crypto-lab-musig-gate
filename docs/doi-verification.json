@@ -1,0 +1,138 @@
+{
+  "checkedUtc": "2026-12-23",
+  "scope": "Bibliographic checks for every DOI in src/reading.json: the DOI resolves in OpenAlex, and its title, year and first author match the Master Catalog row (catalog rows that hold an ePrint version give the ePrint year). The papers added on 2026-12-23 (Schnorr 1991, Ristenpart and Yilek 2007, MuSig-DN 2020) were also checked against their OpenAlex abstracts where OpenAlex has one. No change to cryptographic code, attack exercises or research claims.",
+  "records": [
+    {
+      "doi": "10.1007/bf00196725",
+      "title": "Efficient signature generation by smart cards",
+      "authors": [
+        "Claus Peter Schnorr"
+      ],
+      "year": 1991,
+      "venue": "Journal of Cryptology",
+      "pages": "161-174",
+      "catalogId": "CL17487",
+      "citation": "Claus-Peter Schnorr, “Efficient Signature Generation by Smart Cards,” Journal of Cryptology 4(3), 1991, pp. 161–174.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/bf00196725"
+    },
+    {
+      "doi": "10.1007/s10623-019-00608-x",
+      "title": "Simple Schnorr multi-signatures with applications to Bitcoin",
+      "authors": [
+        "Gregory Maxwell",
+        "Andrew Poelstra",
+        "Yannick Seurin",
+        "Pieter Wuille"
+      ],
+      "year": 2019,
+      "venue": "Designs, Codes and Cryptography",
+      "pages": "2139-2164",
+      "catalogId": "CL563",
+      "catalogNote": "The catalog row CL563 is the IACR ePrint version (2018); the DOI is the published version's.",
+      "citation": "Gregory Maxwell, Andrew Poelstra, Yannick Seurin and Pieter Wuille, “Simple Schnorr Multi-Signatures with Applications to Bitcoin,” Designs, Codes and Cryptography 87(9), 2019, pp. 2139–2164.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s10623-019-00608-x"
+    },
+    {
+      "doi": "10.1007/978-3-540-72540-4_13",
+      "title": "The Power of Proofs-of-Possession: Securing Multiparty Signatures against Rogue-Key Attacks",
+      "authors": [
+        "Thomas Ristenpart",
+        "Scott Yilek"
+      ],
+      "year": 2007,
+      "venue": "Advances in Cryptology - EUROCRYPT 2007",
+      "pages": "228-245",
+      "catalogId": "EP2007-0264",
+      "citation": "Thomas Ristenpart and Scott Yilek, “The Power of Proofs-of-Possession: Securing Multiparty Signatures against Rogue-Key Attacks,” Advances in Cryptology — EUROCRYPT 2007, 2007, pp. 228–245.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-72540-4_13"
+    },
+    {
+      "doi": "10.1007/978-3-030-84242-0_8",
+      "title": "MuSig2: Simple Two-Round Schnorr Multi-signatures",
+      "authors": [
+        "Jonas Nick",
+        "Tim Ruffing",
+        "Yannick Seurin"
+      ],
+      "year": 2021,
+      "venue": "Advances in Cryptology — CRYPTO 2021",
+      "pages": "189-221",
+      "catalogId": "CL265",
+      "catalogNote": "The catalog row CL265 is the IACR ePrint version (2020); the DOI is the published version's.",
+      "citation": "Jonas Nick, Tim Ruffing and Yannick Seurin, “MuSig2: Simple Two-Round Schnorr Multi-signatures,” Advances in Cryptology — CRYPTO 2021, 2021, pp. 189–221.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-84242-0_8"
+    },
+    {
+      "doi": "10.1145/3372297.3417236",
+      "title": "MuSig-DN: Schnorr Multi-Signatures with Verifiably Deterministic Nonces",
+      "authors": [
+        "Jonas Nick",
+        "Tim Ruffing",
+        "Yannick Seurin",
+        "Pieter Wuille"
+      ],
+      "year": 2020,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "pages": "1717-1731",
+      "catalogId": "EP2020-1057",
+      "citation": "Jonas Nick, Tim Ruffing, Yannick Seurin and Pieter Wuille, “MuSig-DN: Schnorr Multi-Signatures with Verifiably Deterministic Nonces,” Proceedings of the 2020 ACM SIGSAC Conference on Computer and Communications Security (CCS), 2020, pp. 1717–1731.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3372297.3417236"
+    },
+    {
+      "doi": "10.1109/sp.2019.00050",
+      "title": "On the Security of Two-Round Multi-Signatures",
+      "authors": [
+        "Manu Drijvers",
+        "Kasra EdalatNejad",
+        "Bryan Ford",
+        "Eike Kiltz",
+        "Julian Loss",
+        "Gregory Neven",
+        "Igors Stepanovs"
+      ],
+      "year": 2019,
+      "venue": "IEEE Symposium on Security and Privacy (S&P)",
+      "pages": "1084-1101",
+      "catalogId": "EP2018-0417",
+      "citation": "Manu Drijvers, Kasra Edalatnejad, Bryan Ford, Eike Kiltz, Julian Loss, Gregory Neven and Igors Stepanovs, “On the Security of Two-Round Multi-Signatures,” 2019 IEEE Symposium on Security and Privacy, 2019, pp. 1084–1101.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sp.2019.00050"
+    },
+    {
+      "doi": "10.1007/3-540-45708-9_19",
+      "title": "A Generalized Birthday Problem",
+      "authors": [
+        "David A. Wagner"
+      ],
+      "year": 2002,
+      "venue": "Advances in Cryptology – CRYPTO 2002",
+      "pages": "288-304",
+      "catalogId": "CL16180",
+      "citation": "David Wagner, “A Generalized Birthday Problem,” Advances in Cryptology — CRYPTO 2002, 2002, pp. 288–304.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-45708-9_19"
+    },
+    {
+      "doi": "10.1007/s00145-022-09436-0",
+      "title": "On the (in)Security of ROS",
+      "authors": [
+        "Fabrice Benhamouda",
+        "Tancrède Lepoint",
+        "Julian Loss",
+        "Michele Orrù",
+        "Mariana Raykova"
+      ],
+      "year": 2022,
+      "venue": "Journal of Cryptology",
+      "catalogId": "EP2020-0945",
+      "citation": "Fabrice Benhamouda, Tancrède Lepoint, Julian Loss, Michele Orrù and Mariana Raykova, “On the (in)Security of ROS,” Journal of Cryptology 35(4), 2022, article 25.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s00145-022-09436-0"
+    }
+  ]
+}
