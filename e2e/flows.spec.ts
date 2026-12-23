@@ -788,6 +788,10 @@ test.describe('the tab strip is the lesson map', () => {
     await expect(page.locator('.tab-list > :last-child')).toHaveAccessibleName('Challenge');
     await expect(page.locator('.tab-list > :not([role="tab"])')).toHaveCount(0);
     await expect(page.locator('#tab-vectors')).toHaveAccessibleName('BIP-327 Vectors');
+    const border = await page
+      .locator('#tab-vectors')
+      .evaluate((el) => getComputedStyle(el).borderLeftStyle);
+    expect(border).toBe('solid');
     // No tour stop lands on the vectors tab.
     await btn(page, '#tour-invite', 'Start the guided tour').click();
     for (let i = 0; i < 9; i++) {
