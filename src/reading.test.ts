@@ -25,7 +25,14 @@ const root = resolve(__dirname, '..');
 const records = JSON.parse(readFileSync(resolve(root, 'src/reading.json'), 'utf8')) as ReadingRecord[];
 const html = readFileSync(resolve(root, 'index.html'), 'utf8');
 const exhibitsOf = (record: ReadingRecord): string[] => record.label.split(', ');
-const tabNames = new Set([...html.matchAll(/data-panel="([a-z]+)"[^>]*>([^<]+)<\/button>/g)].map((m) => m[2]));
+// Each tab is a cell of the exhibit strip: an aria-hidden two-digit number, then the exhibit's name.
+const tabNames = new Set(
+  [
+    ...html.matchAll(
+      /data-panel="([a-z]+)"[^>]*><span class="exhibit-strip-num" aria-hidden="true">\d{2}<\/span> ([^<]+)<\/button>/g,
+    ),
+  ].map((m) => m[2]),
+);
 
 const START = '<!-- BEGIN GENERATED FURTHER READING -->';
 const END = '<!-- END GENERATED FURTHER READING -->';

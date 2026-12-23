@@ -189,23 +189,23 @@
           </p>
         </aside>
       </div>
-      <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
-
-      <div id="tour-host"></div>
+      <p class="challenge-callout"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></p>
 
       <nav class="tabs" aria-label="Exhibits">
-        <div class="tab-list" role="tablist" aria-label="MuSig Gate exhibits">
-          <button class="tab-btn" role="tab" id="tab-session" aria-selected="true" aria-controls="panel-session" data-panel="session">Signing Session</button>
-          <button class="tab-btn" role="tab" id="tab-keyagg" aria-selected="false" aria-controls="panel-keyagg" data-panel="keyagg" tabindex="-1">Key Aggregation</button>
-          <button class="tab-btn" role="tab" id="tab-rogue" aria-selected="false" aria-controls="panel-rogue" data-panel="rogue" tabindex="-1">Rogue Key Attack</button>
-          <button class="tab-btn" role="tab" id="tab-nonce" aria-selected="false" aria-controls="panel-nonce" data-panel="nonce" tabindex="-1">Why Two Nonces</button>
-          <button class="tab-btn" role="tab" id="tab-vectors" aria-selected="false" aria-controls="panel-vectors" data-panel="vectors" tabindex="-1">BIP-327 Vectors</button>
-          <button class="tab-btn" role="tab" id="tab-challenge" aria-selected="false" aria-controls="panel-challenge" data-panel="challenge" tabindex="-1">Challenge</button>
+        <div class="tab-list exhibit-strip" role="tablist" aria-label="MuSig Gate exhibits">
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-session" aria-selected="true" aria-controls="panel-session" data-panel="session"><span class="exhibit-strip-num" aria-hidden="true">01</span> Signing Session</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-keyagg" aria-selected="false" aria-controls="panel-keyagg" data-panel="keyagg" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">02</span> Key Aggregation</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-rogue" aria-selected="false" aria-controls="panel-rogue" data-panel="rogue" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">03</span> Rogue Key Attack</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-nonce" aria-selected="false" aria-controls="panel-nonce" data-panel="nonce" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">04</span> Why Two Nonces</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-vectors" aria-selected="false" aria-controls="panel-vectors" data-panel="vectors" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">05</span> BIP-327 Vectors</button>
+          <button class="tab-btn exhibit-strip-item" role="tab" id="tab-challenge" aria-selected="false" aria-controls="panel-challenge" data-panel="challenge" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">06</span> Challenge</button>
         </div>
         <div id="byte-mode-host"></div>
       </nav>
 
       <main>
+        <!-- The guided tour walks the exhibits below; it opens them through the strip above. -->
+        <div id="tour-host"></div>
         <section id="panel-session" class="panel" role="tabpanel" aria-labelledby="tab-session" tabindex="0"></section>
         <section id="panel-keyagg" class="panel" role="tabpanel" aria-labelledby="tab-keyagg" tabindex="0" hidden></section>
         <section id="panel-rogue" class="panel" role="tabpanel" aria-labelledby="tab-rogue" tabindex="0" hidden></section>

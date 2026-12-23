@@ -72,7 +72,8 @@ test.describe('Python Challenge, this lab', () => {
 
   test('the Challenge is the last tab, arrow keys reach it, and a change of tab keeps the program', async ({ page }) => {
     await page.goto('.');
-    await expect(page.locator('[role="tab"]').last()).toHaveText('Challenge');
+    // By name: the tab's text begins with its strip number, which is aria-hidden.
+    await expect(page.locator('[role="tab"]').last()).toHaveAccessibleName('Challenge');
     await expect(page.locator('#panel-challenge')).toBeHidden();
     await expect(page.locator('#challenge')).toBeEmpty();
     await page.locator('#tab-session').focus();

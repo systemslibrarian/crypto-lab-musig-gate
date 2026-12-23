@@ -590,7 +590,8 @@ test.describe('the guided tour', () => {
     const seenTabs = new Set<string>();
     for (let i = 1; i <= 10; i++) {
       await expect(page.locator('.tour-label')).toContainText(`Step ${i} of 10`);
-      seenTabs.add((await page.locator('.tab-btn[aria-selected="true"]').innerText()).trim());
+      // The tab's text begins with its two-digit strip number (aria-hidden); keep the title.
+      seenTabs.add((await page.locator('.tab-btn[aria-selected="true"]').innerText()).replace(/^\d{2}\s+/, '').trim());
       // Progress is visible, not just internal state.
       await expect(page.locator('.tour-dot-now')).toHaveCount(1);
       await expect(page.locator('.tour-dot-done')).toHaveCount(i - 1);
@@ -779,18 +780,15 @@ test.describe('the tab strip is the lesson map', () => {
     await expect(page.locator('.tab-tick')).toHaveCount(0);
   });
 
-  test('the vectors tab is separated as evidence rather than a sixth chapter', async ({ page }) => {
+  test('the vectors tab is evidence the tour never visits', async ({ page }) => {
     await page.goto('.');
-    // A divider, not a reordering — the tablist still contains only tabs: the five exhibits
-    // and, last, the Python Challenge.
+    // The tablist contains only tabs: the five exhibits and, last, the Python Challenge, each
+    // a numbered cell of the exhibit strip (the number is aria-hidden, so names are titles).
     await expect(page.locator('.tab-list > *')).toHaveCount(6);
-    await expect(page.locator('.tab-list > :last-child')).toHaveText('Challenge');
+    await expect(page.locator('.tab-list > :last-child')).toHaveAccessibleName('Challenge');
     await expect(page.locator('.tab-list > :not([role="tab"])')).toHaveCount(0);
-    const border = await page
-      .locator('#tab-vectors')
-      .evaluate((el) => getComputedStyle(el).borderLeftStyle);
-    expect(border).toBe('solid');
-    // And no tour stop lands there, which is what the divider is claiming.
+    await expect(page.locator('#tab-vectors')).toHaveAccessibleName('BIP-327 Vectors');
+    // No tour stop lands on the vectors tab.
     await btn(page, '#tour-invite', 'Start the guided tour').click();
     for (let i = 0; i < 9; i++) {
       await expect(page.locator('#tab-vectors')).toHaveAttribute('aria-selected', 'false');

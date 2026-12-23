@@ -112,7 +112,13 @@ function openTabByHand(key: TabKey): void {
 function wireTabs(): void {
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tab-btn'));
   tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => openTabByHand(tab.dataset.panel as TabKey));
+    tab.addEventListener('click', () => {
+      openTabByHand(tab.dataset.panel as TabKey);
+      // A click shows the panel from its top, just under the site header (the panel's
+      // scroll-margin-top). Only on a click: arrow keys keep the focused tab in view, and
+      // the first load does not scroll at all.
+      panelEl(tab.dataset.panel as TabKey).scrollIntoView({ block: 'start' });
+    });
     // Roving-tabindex arrow-key navigation across the tablist (WAI-ARIA pattern).
     tab.addEventListener('keydown', (e) => {
       let next = -1;
