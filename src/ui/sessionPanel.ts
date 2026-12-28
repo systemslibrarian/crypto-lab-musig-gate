@@ -885,7 +885,7 @@ export function renderSessionPanel(root: HTMLElement): void {
       'button',
       {
         type: 'button',
-        class: 'btn btn-ghost preset-reject',
+        class: 'btn btn-ghost preset-reject drop-signer',
         onclick: () => {
           const d = dropOneSigner(signers, text);
           if (tamperIndex === null) {
@@ -898,6 +898,8 @@ export function renderSessionPanel(root: HTMLElement): void {
           recompute();
           dropped = d;
           goto(STEPS.length);
+          // The redraw replaced the pressed button, so give its successor the focus.
+          output.querySelector<HTMLElement>('.drop-signer')?.focus({ preventScroll: true });
         },
       },
       'Try signing with one signer missing',

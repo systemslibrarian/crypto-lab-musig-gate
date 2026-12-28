@@ -135,6 +135,8 @@ test.describe('the signing session', () => {
     await expect(page.locator('#panel-session .partial-bad')).toHaveCount(1);
     await btn(page, '#panel-session', 'Try signing with one signer missing').click();
     await expect(page.locator('#panel-session .partial-bad')).toHaveCount(0);
+    // The redraw keeps the keyboard focus on the button that was pressed.
+    await expect(btn(page, '#panel-session', 'Try signing with one signer missing')).toBeFocused();
     await expect(page.locator('#panel-session .aha .verdict-pass').first()).toBeVisible();
     await expect(out.locator('.verdict-fail')).toHaveCount(1);
     await expect(out).toContainText('MuSig2 is n-of-n');
