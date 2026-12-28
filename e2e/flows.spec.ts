@@ -128,6 +128,18 @@ test.describe('the signing session', () => {
     const out = page.locator('#panel-session .break-it .break-out');
     await expect(out.locator('.verdict-fail')).toContainText('rejected');
     await expect(out).toContainText('MuSig2 is n-of-n');
+
+    // After a corrupted partial, the refusal must not inherit that failure: the
+    // session above it goes back to the clean one, with a valid signature.
+    await btn(page, '#panel-session', 'Corrupt Signer 2').click();
+    await expect(page.locator('#panel-session .partial-bad')).toHaveCount(1);
+    await btn(page, '#panel-session', 'Try signing with one signer missing').click();
+    await expect(page.locator('#panel-session .partial-bad')).toHaveCount(0);
+    await expect(page.locator('#panel-session .aha .verdict-pass').first()).toBeVisible();
+    await expect(out.locator('.verdict-fail')).toHaveCount(1);
+    await expect(out).toContainText('MuSig2 is n-of-n');
+    await expect(out).toContainText('This is a separate run with one signer left out.');
+    await expect(out).not.toContainText('can name the cause');
   });
 
   test('the secret keys really are the keys behind the published ones', async ({ page }) => {

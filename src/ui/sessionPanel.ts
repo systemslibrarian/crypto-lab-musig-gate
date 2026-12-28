@@ -138,6 +138,8 @@ export function renderSessionPanel(root: HTMLElement): void {
   let text = 'Move 2 BTC to the cold wallet';
   let sortKeys = true;
   let tamperIndex: number | null = null;
+  /** A missing-signer attempt to show again after the session above was rebuilt. */
+  let dropped: ReturnType<typeof dropOneSigner> | null = null;
   let result: SessionResult | null = null;
   let error: string | null = null;
   let step = 1;
@@ -302,6 +304,7 @@ export function renderSessionPanel(root: HTMLElement): void {
    * the learner, which would teach the opposite of what the stepper is for.
    */
   function recompute(): void {
+    dropped = null;
     try {
       result = runSession(signers, text, { sortKeys, tamperIndex });
       error = null;
@@ -844,6 +847,21 @@ export function renderSessionPanel(root: HTMLElement): void {
 
   // ---------------------------------------------------------------- break it
 
+  /** The refusal is its own run, so it says so instead of borrowing the session above it. */
+  function showDropped(outcome: HTMLElement, d: ReturnType<typeof dropOneSigner>): void {
+    clear(outcome);
+    outcome.append(
+      verdict('fail', d.error, 'Cannot sign'),
+      h(
+        'p',
+        { class: 'help' },
+        `${d.attempted} of ${d.required} signers contributed. MuSig2 is n-of-n; the quorum case IS `,
+        labLink('crypto-lab-frost-threshold', 'crypto-lab-frost-threshold'),
+        `. The session above is the complete one, with all ${d.required} signers. This is a separate run with one signer left out.`,
+      ),
+    );
+  }
+
   function breakItSection(r: SessionResult): HTMLElement {
     const outcome = h('div', { class: 'break-out', role: 'status', 'aria-live': 'polite' });
 
@@ -870,17 +888,16 @@ export function renderSessionPanel(root: HTMLElement): void {
         class: 'btn btn-ghost preset-reject',
         onclick: () => {
           const d = dropOneSigner(signers, text);
-          clear(outcome);
-          outcome.append(
-            verdict('fail', d.error, 'Cannot sign'),
-            h(
-              'p',
-              { class: 'help' },
-              `${d.attempted} of ${d.required} signers contributed. MuSig2 is n-of-n; the quorum case IS `,
-              labLink('crypto-lab-frost-threshold', 'crypto-lab-frost-threshold'),
-              '.',
-            ),
-          );
+          if (tamperIndex === null) {
+            showDropped(outcome, d);
+            return;
+          }
+          // The two experiments are independent: put the clean session back
+          // first, or its rejected partial would sit above this refusal.
+          tamperIndex = null;
+          recompute();
+          dropped = d;
+          goto(STEPS.length);
         },
       },
       'Try signing with one signer missing',
@@ -901,6 +918,7 @@ export function renderSessionPanel(root: HTMLElement): void {
         ),
       );
     }
+    if (dropped) showDropped(outcome, dropped);
 
     return h(
       'div',
